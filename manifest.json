@@ -538,6 +538,33 @@
           "arch": "arm64"
         }
       ]
+    },
+    {
+      "namespace": "webdav",
+      "plugin_version": "0.1.0",
+      "description": "Managed WebDAV server for local and HTTPS file sharing",
+      "source": ".wuko/plugin-sources/webdav",
+      "source_sha256": "5ae3769da07af2d04c0bbd4649d7c73cdcaa3645006aa299342bb5810f2cb89b",
+      "path": "plugins/webdav/plugin.json",
+      "sha256": "3fbe5ac2e43b0b43ea8188fa1a2bda140428dac9a948dc5d409a98378148cf24",
+      "platforms": [
+        {
+          "os": "darwin",
+          "arch": "amd64"
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "os": "linux",
+          "arch": "amd64"
+        },
+        {
+          "os": "linux",
+          "arch": "arm64"
+        }
+      ]
     }
   ]
 }

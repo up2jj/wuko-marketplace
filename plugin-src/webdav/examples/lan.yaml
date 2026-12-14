@@ -1,0 +1,28 @@
+version: 1
+name: webdav-lan
+description: Share a directory over HTTPS until Wuko is stopped
+
+plugins:
+  webdav:
+    source: ../../../plugins/webdav/plugin.json
+
+# Change the address to the server's LAN IP and match it in the certificate.
+vars:
+  directory: ./shared
+  cert_file: ./tls/server.crt
+  key_file: ./tls/server.key
+
+steps:
+  - id: dav
+    type: webdav.serve
+    with:
+      directory: '{{ .vars.directory }}'
+      listen: 192.168.1.20:8443
+      keep_alive: true
+      writable: true
+      tls:
+        cert_file: '{{ .vars.cert_file }}'
+        key_file: '{{ .vars.key_file }}'
+      auth:
+        username: dav
+        password: '{{ secret "op://Local/WebDAV/password" }}'

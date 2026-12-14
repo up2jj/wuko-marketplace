@@ -1,0 +1,17 @@
+version: 1
+name: webdav-local
+description: Serve a directory for the duration of a workflow
+
+plugins:
+  webdav:
+    source: ../../../plugins/webdav/plugin.json
+
+steps:
+  - id: dav
+    type: webdav.serve
+    with:
+      directory: ./shared
+  - id: read
+    type: http
+    with:
+      url: '{{ .steps.dav.url }}README.txt'

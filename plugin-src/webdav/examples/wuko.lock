@@ -1,0 +1,5 @@
+version: 1
+plugins:
+    - namespace: webdav
+      source: ../../../plugins/webdav/plugin.json
+      sha256: 4ef2a3aa65ef81736c8431f15e67772ecc64ab7863991deb6dfacb268c80f226

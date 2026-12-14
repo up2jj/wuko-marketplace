@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "namespace": "webdav",
+  "plugin_version": "0.1.0",
+  "protocol": "wuko.plugin/v3",
+  "artifacts": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "path": "dist/wuko-plugin-webdav_Darwin_amd64.tar.gz",
+      "format": "tar.gz",
+      "entry": "wuko-plugin-webdav",
+      "sha256": "9ce19569892a044f8b77a629239c89c6f448504ca7507aefebd3a4f2137dd9ba"
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "path": "dist/wuko-plugin-webdav_Darwin_arm64.tar.gz",
+      "format": "tar.gz",
+      "entry": "wuko-plugin-webdav",
+      "sha256": "77f9bb994f1d1df9a9d060f22ea742355d684833335630500f4b8321e6c9b4db"
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "path": "dist/wuko-plugin-webdav_Linux_amd64.tar.gz",
+      "format": "tar.gz",
+      "entry": "wuko-plugin-webdav",
+      "sha256": "7434ccc4b2ab15dbd2ceee8642039e4a0905f376e24463dbceb6ab1b6f47132a"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "path": "dist/wuko-plugin-webdav_Linux_arm64.tar.gz",
+      "format": "tar.gz",
+      "entry": "wuko-plugin-webdav",
+      "sha256": "1d325acd69916d34c01f55b187dd0f034dcabbdbe22d815a7dc8d74e0ab11fd2"
+    }
+  ]
+}

@@ -170,6 +170,7 @@ executors, and helpers.
 | `cue` | The `cue.eval` step for typed CUE evaluation and policy validation | darwin and linux on amd64 and arm64 |
 | `local-notifier` | The `local-notifier.notify` step for terminal or desktop notifications | darwin and linux on amd64 and arm64 |
 | `http` | The `http.forward_proxy` and `http.mock_server` managed testing services | darwin and linux on amd64 and arm64 |
+| [`webdav`](plugin-src/webdav/README.md) | The `webdav.serve` managed file server, including HTTPS for KeePassXC sync | darwin and linux on amd64 and arm64 |
 | `jwt` | RS256 JWT generation and verification through four steps and four workflow-scoped helpers, with inline or remote JWKS | darwin and linux on amd64 and arm64 |
 | `hello` | The `hello.uppercase` step, the `hello.local` executor, and the `hello_slug` helper | darwin and linux on amd64 and arm64 |
 
@@ -375,6 +376,7 @@ plugins/<ns>/dist/*.tar.gz           # generated public platform archives
 plugin-src/kube/                      # Kubernetes plugin, worker image and integration tests
 plugin-src/cue/                       # maintained source for the CUE plugin
 plugin-src/http/                      # maintained source for the HTTP plugin
+plugin-src/webdav/                    # maintained source for the WebDAV plugin
 plugin-src/jwt/                       # maintained source for the JWT plugin
 plugin-src/local-notifier/            # maintained source for the local-notifier plugin
 ```
@@ -417,7 +419,7 @@ wuko marketplace build --check
 ```
 
 Plugin releases are imported into the catalog rather than compiled by `marketplace build`. The CUE,
-HTTP, JWT, and local-notifier plugin sources are maintained in this repository, while other plugin
+HTTP, JWT, local-notifier, and WebDAV plugin sources are maintained in this repository, while other plugin
 projects may live beside it. Each plugin owns its native build recipe in a conventional root-level
 `wuko.release.yaml`; no plugin needs a `justfile`. The workflow returns the completed bundle
 directory.
