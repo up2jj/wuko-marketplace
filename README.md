@@ -197,6 +197,9 @@ wuko install --package forward-proxy --package mock-server https://github.com/up
 wuko plugin install --global --package jwt https://github.com/up2jj/wuko-marketplace
 wuko install --package jwt-toolkit https://github.com/up2jj/wuko-marketplace
 
+# Install the WebDAV file server; its examples live in plugin-src/webdav/examples
+wuko plugin install --global --package webdav https://github.com/up2jj/wuko-marketplace
+
 wuko plugin uninstall --global hello
 ```
 
@@ -263,6 +266,14 @@ verification accepts the command key, inline JWK/JWKS, or a bounded remote JWKS 
 templates, and Lua when the workflow explicitly pins the plugin. Invalid tokens fail strict verify
 but become `false` in `is_valid`; configuration, JWKS, and network failures remain errors. See the
 [JWT plugin reference](plugin-src/jwt/README.md) for the full input contract and helper examples.
+
+`webdav.serve` is a lifecycle-managed WebDAV server for one directory. It is read-only unless
+`writable` is set, and then publishes uploads and copies only after a complete transfer. A
+loopback listener needs no configuration; any other address requires TLS and Basic credentials,
+which suits KeePassXC database sync over HTTPS. The step reports `ready` and the server `url`, and
+`keep_alive` keeps it serving after the foreground steps finish. See the
+[WebDAV plugin reference](plugin-src/webdav/README.md) for configuration, KeePassXC commands, and
+its request limits.
 
 `cue.eval` requires Wuko 0.16.0 or newer. It accepts exactly one of inline `source`, a
 workflow-relative `file`, or a workflow-relative `package` directory and publishes the concrete
